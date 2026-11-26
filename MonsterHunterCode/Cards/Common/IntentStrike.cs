@@ -11,18 +11,18 @@ namespace MonsterHunter.MonsterHunterCode.Cards.Common;
 public class IntentStrike() : MonsterHunterCard(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     protected override bool ShouldGlowGoldInternal =>
-        CombatState != null && CombatState.HittableEnemies.Any(e => 
+        CombatState != null && CombatState.HittableEnemies.Any(e =>
             e.Monster != null && e.Monster.IntendsToAttack);
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
         new CalculationBaseVar(9M),
         new ExtraDamageVar(9M),
-        new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
-            (Func<CardModel, Creature, Decimal>)((card, _) =>
-                card.CurrentTarget != null && card.CurrentTarget.Monster != null &&
-                card.CurrentTarget.Monster.IntendsToAttack
-                    ? 1
-                    : 0))
+        new CalculatedDamageVar(ValueProp.Move).WithMultiplier((card, _) =>
+            card.CurrentTarget != null && card.CurrentTarget.Monster != null &&
+            card.CurrentTarget.Monster.IntendsToAttack
+                ? 1
+                : 0)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

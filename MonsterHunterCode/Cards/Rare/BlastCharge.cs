@@ -16,10 +16,9 @@ public class BlastCharge() : MonsterHunterCard(2, CardType.Attack, CardRarity.Ra
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new CalculationBaseVar(12M),
         new ExtraDamageVar(4M),
-        new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
-            (Func<CardModel, Creature, Decimal>)((_, _) =>
-                CombatManager.Instance.History.Entries.OfType<PowerReceivedEntry>()
-                    .Count(e => e.Power is BlastPower && e.Amount < 0)))
+        new CalculatedDamageVar(ValueProp.Move).WithMultiplier((_, _) =>
+            CombatManager.Instance.History.Entries.OfType<PowerReceivedEntry>()
+                .Count(e => e.Power is BlastPower && e.Amount < 0))
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

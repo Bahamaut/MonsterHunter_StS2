@@ -19,12 +19,12 @@ public class BlastResistance() : MonsterHunterCard(1, CardType.Skill, CardRarity
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new CalculationBaseVar(0M),
         new CalculationExtraVar(1M),
-        new CalculatedBlockVar(ValueProp.Move).WithMultiplier((Func<CardModel, Creature, Decimal>)((card, _) =>
+        new CalculatedBlockVar(ValueProp.Move).WithMultiplier((card, _) =>
         {
             return card.CombatState != null
                 ? card.CombatState.Enemies.Where(c => c.IsAlive).Sum(c => c.GetPowerAmount<BlastBlightPower>())
                 : 0;
-        }))
+        })
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BlastPower>()];

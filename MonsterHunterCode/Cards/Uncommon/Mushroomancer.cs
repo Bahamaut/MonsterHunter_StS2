@@ -13,11 +13,9 @@ public class Mushroomancer() : MonsterHunterCard(1, CardType.Attack, CardRarity.
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new CalculationBaseVar(8M),
         new ExtraDamageVar(2M),
-        new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
-            (Func<CardModel, Creature, Decimal>)((card, _) =>
-            {
-                return card.Owner.PlayerCombatState.AllCards.Count(c => c.DynamicVars.ContainsKey("Consumable"));
-            }))
+        new CalculatedDamageVar(ValueProp.Move).WithMultiplier((card, _) => {
+            return card.Owner.PlayerCombatState != null ? card.Owner.PlayerCombatState.AllCards.Count(c => c.DynamicVars.ContainsKey("Consumable")) : 0;
+        })
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

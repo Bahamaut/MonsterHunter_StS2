@@ -1,9 +1,7 @@
 ﻿using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace MonsterHunter.MonsterHunterCode.Cards.Rare;
@@ -19,9 +17,8 @@ public class XDamage() : MonsterHunterCard(0, CardType.Attack, CardRarity.Rare, 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new CalculationBaseVar(8M),
         new ExtraDamageVar(3M),
-        new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
-            (Func<CardModel, Creature, Decimal>)((_, creature) =>
-                creature.Monster != null && creature.Monster.IntendsToAttack ? 1 : 0))
+        new CalculatedDamageVar(ValueProp.Move).WithMultiplier((_, creature) =>
+            creature != null && creature.Monster != null && creature.Monster.IntendsToAttack ? 1M : 0M)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

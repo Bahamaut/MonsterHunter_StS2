@@ -7,7 +7,7 @@
   "MONSTERHUNTER-ADVANCING_SLASH.title": "Advancing Slash",
   "MONSTERHUNTER-AFFINITY_OIL.description": "Gain up to 2 temporary strength when dealing damage from cards.",
   "MONSTERHUNTER-AFFINITY_OIL.title": "Affinity Oil",
-  "MONSTERHUNTER-ALL_OUT.description": "Gain {Energy:energyIcons()}.\\nGain an additional power if an enemy intends to attack.",
+  "MONSTERHUNTER-ALL_OUT.description": "Gain {Energy:energyIcons()}.\\nGain an additional energy if an enemy intends to attack.",
   "MONSTERHUNTER-ALL_OUT.title": "All Out",
   "MONSTERHUNTER-ARMORSKIN.description": "Gain {DexterityPower:diff()} [gold]Dexterity[/gold] this turn.",
   "MONSTERHUNTER-ARMORSKIN.title": "Armorskin",

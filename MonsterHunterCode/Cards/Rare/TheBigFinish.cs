@@ -15,12 +15,11 @@ public class TheBigFinish() : MonsterHunterCard(1, CardType.Attack, CardRarity.R
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new CalculationBaseVar(8M),
         new ExtraDamageVar(2M),
-        new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
-            (Func<CardModel, Creature, Decimal>)((_, _) =>
+        new CalculatedDamageVar(ValueProp.Move).WithMultiplier((_, _) =>
                 CombatManager.Instance.History.Entries.OfType<DamageReceivedEntry>()
                     .Count(e => e.CardSource != null && 
                                 (e.CardSource.DynamicVars.ContainsKey("Combo") ||
-                                 e.CardSource.DynamicVars.ContainsKey("Finisher")))))
+                                 e.CardSource.DynamicVars.ContainsKey("Finisher"))))
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
